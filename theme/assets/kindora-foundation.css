@@ -1,0 +1,130 @@
+﻿/* Kindora foundation. Dawn's theme settings remain the source for active
+   color schemes, font families, component borders and page width. */
+:root {
+  --kindora-color-background: #f1f0ea;
+  --kindora-color-text: #23282a;
+  --kindora-color-sage: #5f6e5d;
+  --kindora-color-clay: #b5785a;
+  --kindora-color-surface: #e6e4dc;
+  --kindora-color-neutral: #bdbab2;
+  --kindora-color-dark: #17130f;
+  --kindora-color-on-dark: #ede4d6;
+  --kindora-color-muted: #5e6468;
+  --kindora-color-border: #d6d4ca;
+  --kindora-color-sage-hover: #4e5b4c;
+  --kindora-color-clay-text: #8f5a3f;
+  --kindora-color-dark-surface: #221c17;
+  --kindora-color-dark-muted: #a39685;
+  --kindora-color-sage-on-dark: #9aa897;
+  --kindora-font-display: var(--font-heading-family);
+  --kindora-font-body: var(--font-body-family);
+  --kindora-size-hero: 4.4rem;
+  --kindora-size-h1: 4rem;
+  --kindora-size-h2: 3.4rem;
+  --kindora-size-h3: 2.7rem;
+  --kindora-size-product: 1.5rem;
+  --kindora-size-body: 1.5rem;
+  --kindora-size-ui: 1.4rem;
+  --kindora-size-caption: 1.2rem;
+  --kindora-space-1: 0.4rem;
+  --kindora-space-2: 0.8rem;
+  --kindora-space-3: 1.2rem;
+  --kindora-space-4: 1.6rem;
+  --kindora-space-6: 2.4rem;
+  --kindora-space-8: 3.2rem;
+  --kindora-space-12: 4.8rem;
+  --kindora-space-16: 6.4rem;
+  --kindora-content-width: var(--page-width);
+  --kindora-content-narrow: 72.6rem;
+  --kindora-gutter: 2rem;
+  --kindora-radius-control: var(--inputs-radius);
+  --kindora-radius-button: var(--buttons-radius-outset);
+  --kindora-transition: 180ms ease;
+}
+
+@media screen and (min-width: 750px) {
+  :root {
+    --kindora-size-hero: 7.2rem;
+    --kindora-size-h1: 6.4rem;
+    --kindora-size-h2: 4.8rem;
+    --kindora-size-h3: 3.2rem;
+    --kindora-size-product: 1.6rem;
+    --kindora-size-body: 1.6rem;
+    --kindora-gutter: 5rem;
+  }
+}
+
+body, .text-body {
+  font-family: var(--kindora-font-body);
+  font-size: var(--kindora-size-body);
+  letter-spacing: 0.01em;
+  line-height: 1.65;
+}
+
+h1, h2, h3, h4, h5, h6, .h0, .h1, .h2, .h3, .h4, .h5, .h6, .hxl, .hxxl {
+  font-family: var(--kindora-font-display);
+  letter-spacing: 0;
+  line-height: 1.12;
+}
+.h0, .hxl, .hxxl { font-size: calc(var(--kindora-size-hero) * var(--font-heading-scale)); }
+h1, .h1 { font-size: calc(var(--kindora-size-h1) * var(--font-heading-scale)); }
+h2, .h2 { font-size: calc(var(--kindora-size-h2) * var(--font-heading-scale)); }
+h3, .h3 { font-size: calc(var(--kindora-size-h3) * var(--font-heading-scale)); }
+.caption { font-size: var(--kindora-size-caption); }
+
+.product-card-wrapper .card__heading {
+  font-family: var(--kindora-font-body);
+  font-size: var(--kindora-size-product);
+  font-style: var(--font-body-style);
+  font-weight: var(--font-body-weight);
+  line-height: 1.45;
+}
+.header__menu-item, .menu-drawer__menu-item,
+.button, .button-label, .shopify-challenge__button, .customer button {
+  font-family: var(--kindora-font-body);
+  font-size: var(--kindora-size-ui);
+  letter-spacing: 0.02em;
+}
+.button, .shopify-challenge__button, .customer button {
+  border-radius: var(--kindora-radius-button);
+  transition: background-color var(--kindora-transition), box-shadow var(--kindora-transition);
+}
+.button:not(.button--secondary):not(.button--tertiary):not([disabled]):not([aria-disabled='true']):hover,
+.shopify-challenge__button:hover, .customer button:not([disabled]):hover {
+  filter: brightness(0.9);
+}
+.link, .customer a, .rte a {
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color var(--kindora-transition), opacity var(--kindora-transition);
+}
+.link:hover, .customer a:hover, .rte a:hover { text-decoration-thickness: 0.15em; }
+.field__input, .select__select, .customer .field input, .customer select {
+  font-family: var(--kindora-font-body);
+  font-size: 1.6rem;
+  color: rgb(var(--color-foreground));
+  border-radius: var(--kindora-radius-control);
+}
+main .page-width:not(.page-width--narrow) {
+  max-width: var(--kindora-content-width);
+  padding-inline: var(--kindora-gutter);
+}
+@media screen and (min-width: 990px) {
+  main .page-width--narrow { max-width: var(--kindora-content-narrow); }
+}
+:focus-visible {
+  outline: 0.2rem solid rgb(var(--color-foreground));
+  outline-offset: 0.3rem;
+}
+.button:focus-visible, .field__input:focus-visible, .select__select:focus-visible,
+.customer .field input:focus-visible, .customer select:focus-visible {
+  outline: 0.2rem solid rgb(var(--color-foreground));
+  outline-offset: 0.3rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
