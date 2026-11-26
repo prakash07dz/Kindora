@@ -1,0 +1,78 @@
+/* Header-specific presentation. Layout, menus and controls remain Dawn's. */
+.section-header .header-wrapper--border-bottom {
+  border-color: rgba(var(--color-foreground), 0.16);
+}
+.section-header .header.page-width {
+  padding-inline: var(--kindora-gutter);
+}
+.section-header .header__heading,
+.section-header .header__heading-link {
+  min-width: 0;
+  max-width: 100%;
+}
+.section-header .header__heading-link { padding: 0; }
+.section-header .header__heading-link .h2 {
+  display: block;
+  overflow: hidden;
+  color: rgb(var(--color-foreground));
+  font-family: var(--kindora-font-display);
+  font-size: 2.8rem;
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.section-header .header__heading-logo-wrapper { max-width: 100%; }
+.section-header .header__icons { padding-right: 0; }
+.section-header .header__icon--cart { margin-right: 0; }
+.section-header .cart-count-bubble { width: auto; min-width: 1.7rem; padding: 0 0.3rem; }
+.section-header .header__icon .icon { transition: opacity var(--kindora-transition); }
+.section-header .header__icon:hover .icon { transform: none; opacity: 0.7; }
+.section-header .header__menu-item { color: rgb(var(--color-foreground)); }
+.section-header .header__submenu .header__menu-item { line-height: 1.45; }
+.section-header .header__submenu.list-menu { min-width: 22rem; }
+.section-header .menu-drawer__menu-item,
+.section-header .menu-drawer__close-button { min-height: 4.4rem; }
+.section-header .menu-drawer__account {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  min-height: 4.4rem;
+  padding: 1rem 3rem;
+  font-size: var(--kindora-size-ui);
+  text-decoration: none;
+}
+.section-header .menu-drawer__account .svg-wrapper { width: 1.8rem; height: 1.8rem; }
+.section-header .menu-drawer__account:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+.section-header .header__icons > .header__search,
+.section-header .header.header--has-account.header--has-menu:not(.header--mobile-left):not(.header--has-app) .header__icons > .header__search {
+  display: inline-flex;
+}
+@media screen and (max-width: 989px) {
+  .section-header .header.page-width,
+  .section-header .header.header--has-account.header--has-menu:not(.header--mobile-left):not(.header--has-app) {
+    grid-template-areas: 'left-icons heading icons';
+    grid-template-columns: 8.8rem minmax(0, 1fr) 8.8rem;
+    column-gap: 0;
+    padding-inline: var(--kindora-space-4);
+  }
+  .section-header .header--mobile-left .header__heading,
+  .section-header .header--mobile-left .header__heading-link { justify-self: start; text-align: left; }
+  .section-header .header__heading,
+  .section-header .header__heading-link { width: 100%; }
+  .section-header .header--has-menu .header__icons > shopify-account.header__icon--account { display: none; }
+  .section-header .header--has-account:not(.header--has-menu) {
+    grid-template-columns: 13.2rem minmax(0, 1fr) 13.2rem;
+  }
+  .section-header header-drawer { grid-area: left-icons; margin-left: 0; }
+}
+@media screen and (min-width: 990px) {
+  .section-header .header--middle-left:not(.drawer-menu) {
+    grid-template-areas: 'heading navigation icons';
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    column-gap: var(--kindora-space-4);
+  }
+  .section-header .header--middle-left .header__heading-link { margin-left: 0; }
+  .section-header .header--middle-left .header__inline-menu { justify-self: center; }
+  .section-header .header__inline-menu > .list-menu--inline { flex-wrap: nowrap; }
+  .section-header .header__inline-menu > .list-menu--inline > li { white-space: nowrap; }
+}

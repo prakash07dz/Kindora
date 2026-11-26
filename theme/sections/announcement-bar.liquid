@@ -162,6 +162,19 @@
   </div>
 </div>
 
+{% stylesheet %}
+  .announcement-bar-section .announcement-bar__message {
+    min-height: 0;
+    padding: 0.8rem 0;
+    font-family: var(--kindora-font-body);
+    font-size: var(--kindora-size-caption);
+    font-style: var(--font-body-style);
+    font-weight: var(--font-body-weight);
+    letter-spacing: 0.03em;
+    line-height: 1.5;
+  }
+{% endstylesheet %}
+
 {% schema %}
 {
   "name": "t:sections.announcement-bar.name",
@@ -191,7 +204,7 @@
       "type": "color_scheme",
       "id": "color_scheme",
       "label": "t:sections.all.colors.label",
-      "default": "scheme-4"
+      "default": "scheme-1"
     },  
     {
       "type": "checkbox",
